@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NIKORI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f8fc;color:#26364a;font-family:sans-serif}
+header{background:#fff;padding:22px 20px;border-bottom:1px solid #e5eaf0}
+.logo{font-size:27px;font-weight:800;color:#3979b9;letter-spacing:2px}
+main{padding:20px;max-width:650px;margin:auto;padding-bottom:100px}
+h2{font-size:21px}
+.welcome{background:#3979b9;color:white;padding:24px;border-radius:18px}
+.welcome h2{margin-top:0}
+.card{background:white;padding:18px;border-radius:16px;margin:15px 0;box-shadow:0 3px 12px #23334a0b}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid .card{margin:0}
+.number{font-size:27px;font-weight:bold;color:#3979b9}
+button{border:0;background:#3979b9;color:white;padding:12px 18px;border-radius:10px;font-size:15px}
+nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:12px 3px;border-top:1px solid #ddd}
+nav button{background:white;color:#52647a;padding:8px 5px;font-size:12px}
+nav button.active{color:#3979b9;font-weight:bold}
+.page{display:none}
+.page.active{display:block}
+</style>
+</head>
+<body>
+<header><div class="logo">NIKORI</div></header>
+<main>
+<section id="home" class="page active">
+<div class="welcome">
+<h2>今日も身体を整えよう！</h2>
+<p>毎日のケアを、未来の身体へ。</p>
+<button onclick="showPage('care')">ケアを始める</button>
+</div>
+<h2>今日の記録</h2>
+<div class="grid">
+<div class="card">継続日数<div class="number">0日</div></div>
+<div class="card">累計ケア日数<div class="number">0日</div></div>
+</div>
+<h2>今日のおすすめ</h2>
+<div class="card">
+<p>全身のコンディションを整えよう</p>
+<button onclick="showPage('care')">ケア一覧を見る</button>
+</div>
+<h2>ミッション</h2>
+<div class="card">今日のケアを記録しよう！</div>
+</section>
+<section id="care" class="page">
+<h2>ケア一覧</h2>
+<div class="card">
+<input id="search" placeholder="筋肉・部位を検索" style="width:100%;padding:12px;border:1px solid #ddd;border-radius:9px">
+</div>
+<div id="carelist">
+<div class="card">首・肩のストレッチ</div>
+<div class="card">胸のストレッチ</div>
+<div class="card">背中のストレッチ</div>
+<div class="card">腰のストレッチ</div>
+<div class="card">お尻のストレッチ</div>
+<div class="card">太もものストレッチ</div>
+<div class="card">ふくらはぎのストレッチ</div>
+</div>
+</section>
+<section id="record" class="page">
+<h2>ケア記録</h2>
+<div class="card">
+<p>今日のケアを記録しよう！</p>
+<input id="minutes" type="number" placeholder="ケア時間（分）" style="padding:12px;width:100%">
+<br><br>
+<button onclick="saveRecord()">記録する</button>
+<p id="result"></p>
+</div>
+</section>
+<section id="mission" class="page">
+<h2>ミッション</h2>
+<div class="card">毎日ケアを続けよう！</div>
+<div class="card">ケア記録をつけよう！</div>
+<div class="card">新しいストレッチに挑戦しよう！</div>
+</section>
+<section id="voucher" class="page">
+<h2>割引券</h2>
+<div class="card">保有している割引券</div>
+<div class="card">獲得履歴・使用履歴</div>
+</section>
+<section id="mypage" class="page">
+<h2>マイページ</h2>
+<div class="card">
+<p>ニックネーム</p>
+<input placeholder="ニックネーム">
+</div>
+<div class="card">プロフィール・設定</div>
+</section>
+</main>
+<nav>
+<button class="active" onclick="showPage('home',this)">ホーム</button>
+<button onclick="showPage('care',this)">ケア</button>
+<button onclick="showPage('record',this)">記録</button>
+<button onclick="showPage('mission',this)">ミッション</button>
+<button onclick="showPage('mypage',this)">マイページ</button>
+</nav>
+<script>
+function showPage(id,btn){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+if(btn)btn.classList.add('active');
+}
+function saveRecord(){
+const m=document.getElementById('minutes').value;
+if(!m||Number(m)<=0){alert('ケア時間を入力してください');return;}
+document.getElementById('result').textContent=m+'分のケアを記録しました！';
+}
+document.getElementById('search').addEventListener('input',function(){
+document.querySelectorAll('#carelist .card').forEach(c=>{
+c.style.display=c.textContent.includes(this.value)?'block':'none';
+});
+});
+</script>
+</body>
+</html>
