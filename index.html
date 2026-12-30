@@ -1,121 +1,204 @@
+
 <!DOCTYPE html>
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#173c5a">
 <title>NIKORI</title>
 <style>
+:root{--navy:#173c5a;--blue:#397da5;--pale:#edf5f9;--gold:#c5a66a;--ink:#263746;--muted:#80909b;--white:#fff}
 *{box-sizing:border-box}
-body{margin:0;background:#f5f8fc;color:#26364a;font-family:sans-serif}
-header{background:#fff;padding:22px 20px;border-bottom:1px solid #e5eaf0}
-.logo{font-size:27px;font-weight:800;color:#3979b9;letter-spacing:2px}
-main{padding:20px;max-width:650px;margin:auto;padding-bottom:100px}
-h2{font-size:21px}
-.welcome{background:#3979b9;color:white;padding:24px;border-radius:18px}
-.welcome h2{margin-top:0}
-.card{background:white;padding:18px;border-radius:16px;margin:15px 0;box-shadow:0 3px 12px #23334a0b}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.grid .card{margin:0}
-.number{font-size:27px;font-weight:bold;color:#3979b9}
-button{border:0;background:#3979b9;color:white;padding:12px 18px;border-radius:10px;font-size:15px}
-nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:12px 3px;border-top:1px solid #ddd}
-nav button{background:white;color:#52647a;padding:8px 5px;font-size:12px}
-nav button.active{color:#3979b9;font-weight:bold}
-.page{display:none}
-.page.active{display:block}
+body{margin:0;background:#f3f6f8;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;padding-bottom:85px}
+header{background:linear-gradient(135deg,#173c5a,#326d91);color:white;padding:24px 20px 27px;border-radius:0 0 25px 25px}
+.top{display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:25px;letter-spacing:5px;font-weight:700}
+.small{font-size:11px;opacity:.8;letter-spacing:2px}
+main{max-width:600px;margin:auto;padding:18px}
+h2{font-size:19px;margin:22px 0 12px}
+h3{font-size:15px;margin:0 0 8px}
+p{line-height:1.7}
+.muted{color:var(--muted);font-size:12px}
+.card{background:white;border-radius:17px;padding:17px;margin:12px 0;box-shadow:0 4px 16px #193b5010}
+.hero{background:linear-gradient(135deg,#e5f0f6,#fff);border-radius:19px;padding:20px;margin-top:17px}
+.hero strong{font-size:21px;color:var(--navy)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:15px}
+.stat{background:white;border-radius:14px;padding:13px 5px;text-align:center}
+.stat b{display:block;font-size:22px;color:var(--navy)}
+.stat span{font-size:10px;color:var(--muted)}
+button,select,input{font:inherit}
+button{border:0;border-radius:12px;padding:12px 15px;background:var(--navy);color:white;font-weight:600}
+button.secondary{background:var(--pale);color:var(--navy)}
+button.gold{background:var(--gold);color:white}
+button:active{opacity:.7}
+.full{width:100%;margin-top:8px}
+.tabs{display:flex;gap:7px;overflow:auto;margin:15px 0}
+.tabs button{white-space:nowrap;padding:9px 13px;font-size:12px}
+.tabs button.active{background:var(--navy);color:white}
+input,select{width:100%;padding:12px;border:1px solid #dce5eb;border-radius:10px;background:white;margin:7px 0 12px}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #e5ebef;display:flex;justify-content:space-around;padding:9px 2px calc(9px + env(safe-area-inset-bottom));z-index:5}
+.bottom button{background:none;color:#748491;padding:5px 3px;font-size:10px;flex:1}
+.bottom button.active{color:var(--navy);font-weight:800}
+.bottom span{display:block;font-size:19px;margin-bottom:3px}
+.care{display:flex;align-items:center;gap:13px}
+.circle{width:55px;height:55px;border-radius:15px;background:var(--pale);display:grid;place-items:center;font-size:25px}
+.tag{font-size:10px;background:#edf5f9;color:#397da5;padding:5px 8px;border-radius:20px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.hidden{display:none!important}
+hr{border:0;border-top:1px solid #edf0f2;margin:14px 0}
 </style>
 </head>
 <body>
-<header><div class="logo">NIKORI</div></header>
-<main>
-<section id="home" class="page active">
-<div class="welcome">
-<h2>今日も身体を整えよう！</h2>
-<p>毎日のケアを、未来の身体へ。</p>
-<button onclick="showPage('care')">ケアを始める</button>
-</div>
-<h2>今日の記録</h2>
-<div class="grid">
-<div class="card">継続日数<div class="number">0日</div></div>
-<div class="card">累計ケア日数<div class="number">0日</div></div>
-</div>
-<h2>今日のおすすめ</h2>
-<div class="card">
-<p>全身のコンディションを整えよう</p>
-<button onclick="showPage('care')">ケア一覧を見る</button>
-</div>
-<h2>ミッション</h2>
-<div class="card">今日のケアを記録しよう！</div>
-</section>
-<section id="care" class="page">
-<h2>ケア一覧</h2>
-<div class="card">
-<input id="search" placeholder="筋肉・部位を検索" style="width:100%;padding:12px;border:1px solid #ddd;border-radius:9px">
-</div>
-<div id="carelist">
-<div class="card">首・肩のストレッチ</div>
-<div class="card">胸のストレッチ</div>
-<div class="card">背中のストレッチ</div>
-<div class="card">腰のストレッチ</div>
-<div class="card">お尻のストレッチ</div>
-<div class="card">太もものストレッチ</div>
-<div class="card">ふくらはぎのストレッチ</div>
-</div>
-</section>
-<section id="record" class="page">
-<h2>ケア記録</h2>
-<div class="card">
-<p>今日のケアを記録しよう！</p>
-<input id="minutes" type="number" placeholder="ケア時間（分）" style="padding:12px;width:100%">
-<br><br>
-<button onclick="saveRecord()">記録する</button>
-<p id="result"></p>
-</div>
-</section>
-<section id="mission" class="page">
-<h2>ミッション</h2>
-<div class="card">毎日ケアを続けよう！</div>
-<div class="card">ケア記録をつけよう！</div>
-<div class="card">新しいストレッチに挑戦しよう！</div>
-</section>
-<section id="voucher" class="page">
-<h2>割引券</h2>
-<div class="card">保有している割引券</div>
-<div class="card">獲得履歴・使用履歴</div>
-</section>
-<section id="mypage" class="page">
-<h2>マイページ</h2>
-<div class="card">
-<p>ニックネーム</p>
-<input placeholder="ニックネーム">
-</div>
-<div class="card">プロフィール・設定</div>
-</section>
-</main>
-<nav>
-<button class="active" onclick="showPage('home',this)">ホーム</button>
-<button onclick="showPage('care',this)">ケア</button>
-<button onclick="showPage('record',this)">記録</button>
-<button onclick="showPage('mission',this)">ミッション</button>
-<button onclick="showPage('mypage',this)">マイページ</button>
+<header>
+ <div class="top"><div><div class="logo">NIKORI</div><div class="small">CARE YOUR BODY, BUILD YOUR FUTURE.</div></div><div>✦</div></div>
+ <div style="margin-top:23px;font-size:13px;opacity:.85">毎日のケアを、未来の自分へ。</div>
+</header>
+<main id="app"></main>
+<nav class="bottom">
+ <button class="active" onclick="go('home',this)"><span>⌂</span>ホーム</button>
+ <button onclick="go('care',this)"><span>♡</span>ケア</button>
+ <button onclick="go('record',this)"><span>＋</span>記録</button>
+ <button onclick="go('mission',this)"><span>◇</span>ミッション</button>
+ <button onclick="go('mypage',this)"><span>○</span>マイページ</button>
 </nav>
 <script>
-function showPage(id,btn){
-document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-document.getElementById(id).classList.add('active');
-document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
-if(btn)btn.classList.add('active');
+const $=id=>document.getElementById(id);
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+const save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+let course=load('nikori_course','アスリート');
+let records=load('nikori_records',[]);
+let profile=load('nikori_profile',{name:'ゲスト',goal:'身体のコンディションを整える'});
+let page='home';
+let selected=null;
+const muscles=[
+ ['肩まわり','肩','肩の前側・後ろ側をゆっくり伸ばす','肩をすくめず、呼吸を続けながら行います。'],
+ ['胸','胸','壁に手をついて胸を開く','肩に痛みが出ない範囲で胸を開きます。'],
+ ['広背筋','背中','両手を前に伸ばして背中を丸める','背中の外側が伸びる位置でキープします。'],
+ ['大腿四頭筋','太もも','立った状態で足首を持ち、かかとをお尻へ','膝をそろえて太ももの前を伸ばします。'],
+ ['ハムストリングス','太もも','片脚を前に出し、股関節から前傾','背中を丸めず太ももの裏を伸ばします。'],
+ ['内転筋','内もも','脚を広げて片側へ体重を移す','内ももの伸びを感じる範囲で行います。'],
+ ['臀筋','お尻','仰向けで片足を反対の膝に乗せる','お尻の奥をゆっくり伸ばします。'],
+ ['腸腰筋','股関節','片膝立ちで骨盤を前へ移動','腰を反らさず股関節の前を伸ばします。'],
+ ['ふくらはぎ','ふくらはぎ','壁に手をつき、片脚を後ろへ引く','かかとを床につけて伸ばします。']
+];
+function go(p,btn){
+ page=p;
+ document.querySelectorAll('.bottom button').forEach(b=>b.classList.remove('active'));
+ if(btn)btn.classList.add('active');
+ render();
 }
-function saveRecord(){
-const m=document.getElementById('minutes').value;
-if(!m||Number(m)<=0){alert('ケア時間を入力してください');return;}
-document.getElementById('result').textContent=m+'分のケアを記録しました！';
+function header(title,sub=''){
+ return `<h2>${title}</h2>${sub?`<p class="muted">${sub}</p>`:''}`;
 }
-document.getElementById('search').addEventListener('input',function(){
-document.querySelectorAll('#carelist .card').forEach(c=>{
-c.style.display=c.textContent.includes(this.value)?'block':'none';
-});
-});
+function home(){
+ return `
+ <div class="hero">
+  <div class="muted">WELCOME TO NIKORI</div>
+  <strong>${profile.name} さん、こんにちは。</strong>
+  <p>今日も少しずつ、自分の身体と向き合いましょう。</p>
+  <span class="tag">${course} コース</span>
+ </div>
+ <div class="stats">
+  <div class="stat"><b>${streak()}</b><span>現在の継続日数</span></div>
+  <div class="stat"><b>${records.length}</b><span>ケア記録数</span></div>
+  <div class="stat"><b>${new Set(records.map(r=>r.date)).size}</b><span>ケアした日数</span></div>
+ </div>
+ ${header('今日のおすすめケア','今日の身体に合わせてケアを始めましょう。')}
+ <div class="card care"><div class="circle">🧘</div><div style="flex:1"><b>全身リフレッシュ</b><div class="muted">ゆっくり身体を整える</div></div><button onclick="detail(0)">見る</button></div>
+ <div class="card">
+  <div class="row"><b>コースを選択</b><span class="tag">いつでも変更可能</span></div>
+  <div class="tabs">${['お悩み改善','アスリート','健康維持'].map(c=>`<button class="${course===c?'active':'secondary'}" onclick="setCourse('${c}')">${c}</button>`).join('')}</div>
+  <p class="muted">${course==='アスリート'?'競技力向上とコンディショニングをサポート。':course==='健康維持'?'毎日の健康づくりと身体のメンテナンス。':'身体のお悩みに合わせたケアをサポート。'}</p>
+ </div>
+ <div class="card"><div class="row"><b>ミッション</b><button class="secondary" onclick="go('mission')">一覧を見る</button></div><p>今日のケアを記録して、継続を目指そう。</p></div>
+ <div class="card"><div class="row"><b>割引券</b><button class="secondary" onclick="go('voucher')">確認する</button></div><p class="muted">獲得した割引券や有効期限を確認できます。</p></div>
+ <div class="card"><b>オンラインサポート</b><p class="muted">トレーナーへの相談・オンラインサポートの案内。</p><button class="secondary" onclick="alert('オンライン相談機能は今後追加予定です。')">相談について</button></div>`;
+}
+function care(){
+ return `${header('ケア一覧','部位や筋肉からストレッチを探せます。')}
+ <input id="search" placeholder="筋肉・部位を検索" oninput="filterCare()">
+ <div id="carelist">${careItems()}</div>`;
+}
+function careItems(){
+ return muscles.map((m,i)=>`<div class="card care item" data-name="${m.join(' ')}"><div class="circle">🧘</div><div style="flex:1"><b>${m[0]}</b><div class="muted">${m[1]}・ストレッチ</div></div><button onclick="detail(${i})">詳細</button></div>`).join('');
+}
+function filterCare(){
+ let q=$('search').value.toLowerCase();
+ document.querySelectorAll('.item').forEach(el=>el.classList.toggle('hidden',!el.dataset.name.toLowerCase().includes(q)));
+}
+function detail(i){
+ selected=i;page='detail';render();
+}
+function detailPage(){
+ let m=muscles[selected];
+ return `${header(m[0]+'のストレッチ','筋肉別ケアガイド')}
+ <div class="card"><div style="font-size:45px;text-align:center;padding:20px">🧘</div><span class="tag">${m[1]}</span><h3 style="margin-top:14px">${m[0]} ストレッチ</h3><p>${m[2]}</p><hr><b>ポイント</b><p class="muted">${m[3]}</p><p class="muted">目安：左右それぞれ20〜30秒。無理のない範囲で行いましょう。</p><button class="full" onclick="go('record')">このケアを記録する</button></div>
+ <button class="secondary full" onclick="go('care')">ケア一覧に戻る</button>`;
+}
+function record(){
+ return `${header('ケア記録','日々のケアを記録して、継続につなげましょう。')}
+ <div class="card"><label>ケア内容</label><select id="rname">${muscles.map(m=>`<option>${m[0]}のストレッチ</option>`).join('')}</select>
+ <label>実施時間（分）</label><input id="rtime" type="number" min="1" value="5">
+ <label>回数</label><input id="rrep" type="number" min="1" value="1">
+ <label>実施日</label><input id="rdate" type="date" value="${today()}">
+ <button class="full" onclick="addRecord()">記録を保存する</button></div>
+ ${header('記録履歴')}
+ ${records.length?records.slice().reverse().map((r,i)=>`<div class="card"><div class="row"><b>${r.name}</b><span class="muted">${r.date}</span></div><p class="muted">${r.time}分 / ${r.rep}回</p><button class="secondary" onclick="deleteRecord(${records.length-1-i})">削除</button></div>`).join(''):'<p class="muted">まだ記録がありません。</p>'}`;
+}
+function mission(){
+ let done=records.some(r=>r.date===today());
+ return `${header('ミッション','小さな達成を積み重ねよう。')}
+ <div class="card"><div class="row"><b>今日のケアを記録しよう</b><span class="tag">${done?'達成':'挑戦中'}</span></div><p class="muted">ケアを1件記録してミッション達成。</p></div>
+ <div class="card"><b>継続の第一歩</b><p class="muted">自分のペースでケアを続けよう。</p><span class="tag">${records.length>=3?'達成':'記録3件が目標'}</span></div>
+ ${header('バッジ')}
+ <div class="card"><div style="font-size:35px">🏅</div><b>はじめの一歩</b><p class="muted">${records.length>0?'ケア記録を達成！':'最初のケア記録で獲得できます。'}</p></div>`;
+}
+function voucher(){
+ return `${header('割引券','獲得した割引券を管理できます。')}
+ <div class="card"><div class="row"><b>保有している割引券</b><span class="tag">0 枚</span></div><p class="muted">現在、保有している割引券はありません。</p></div>
+ <div class="card"><b>割引券について</b><p class="muted">ミッション達成などで獲得できる割引券を、ここで確認できるようにします。</p></div>
+ <div class="card"><b>獲得・使用履歴</b><p class="muted">履歴は今後のアップデートで対応予定です。</p></div>`;
+}
+function mypage(){
+ return `${header('マイページ','あなたの情報を管理します。')}
+ <div class="card"><div class="circle">👤</div><label>ニックネーム</label><input id="pname" value="${profile.name}">
+ <label>目標</label><input id="pgoal" value="${profile.goal}">
+ <button class="full" onclick="saveProfile()">プロフィールを保存</button></div>
+ <div class="card"><b>利用コース</b><p>${course}</p><button class="secondary" onclick="go('home')">コースを変更する</button></div>
+ <div class="card"><b>記録データ</b><p class="muted">この端末のブラウザに保存されています。</p><button class="secondary" onclick="exportData()">データを書き出す</button></div>
+ <div class="card"><b>設定・サポート</b><p class="muted">通知設定・プライバシー設定・お問い合わせなどは今後追加予定です。</p></div>`;
+}
+function streak(){
+ let dates=[...new Set(records.map(r=>r.date))].sort().reverse();
+ if(!dates.length)return 0;
+ let n=0,d=new Date(today()+'T00:00:00');
+ if(dates[0]!==today())d.setDate(d.getDate()-1);
+ while(dates.includes(d.toISOString().slice(0,10))){n++;d.setDate(d.getDate()-1)}
+ return n;
+}
+function today(){return new Date().toLocaleDateString('sv-SE')}
+function setCourse(c){course=c;save('nikori_course',course);render()}
+function addRecord(){
+ let r={name:$('rname').value,time:$('rtime').value,rep:$('rrep').value,date:$('rdate').value};
+ if(!r.date||Number(r.time)<1||Number(r.rep)<1){alert('内容を確認してください。');return}
+ records.push(r);save('nikori_records',records);alert('ケアを記録しました！');render();
+}
+function deleteRecord(i){
+ if(confirm('この記録を削除しますか？')){records.splice(i,1);save('nikori_records',records);render()}
+}
+function saveProfile(){
+ profile={name:$('pname').value||'ゲスト',goal:$('pgoal').value||''};
+ save('nikori_profile',profile);alert('プロフィールを保存しました。');render();
+}
+function exportData(){
+ let data=JSON.stringify({records,profile,course},null,2);
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.download='nikori-data.json';a.click();
+}
+function render(){
+ let html=page==='home'?home():page==='care'?care():page==='record'?record():page==='mission'?mission():page==='mypage'?mypage():page==='voucher'?voucher():detailPage();
+ $('app').innerHTML=html;
+}
+render();
 </script>
 </body>
 </html>
